@@ -4865,6 +4865,22 @@ E.render();
   E.save(); E.render();
 })();
 </script>
+<script>
+/* تصحيح نص سطر s17 على كارت اللقطة: واحد… ولا اتنين بدل أ… ولا ب. مرة واحدة، وما بيمسّش تعديل المستخدم. */
+(function () {
+  'use strict';
+  var E = window.__EPB; if (!E) return;
+  var S = E.state(); if (!S || !S.bible || S.bible.pron20) return;
+  var OLD = 'إنتوا اللي هتقرروا. اختاروا أ… ولا ب. والأغلبية هتحدد الحلقة الجاية.';
+  var NEW = 'إنتوا اللي هتقرروا. اختاروا واحد… ولا اتنين. والأغلبية هتحدد الحلقة الجاية.';
+  (S.shots || []).forEach(function (x) {
+    if (x.id !== 's17') return;
+    if (!(x.line && x.line.trim()) || x.line.trim() === OLD) x.line = NEW;
+  });
+  S.bible.pron20 = 1;
+  E.save(); E.render();
+})();
+</script>
 <script src="1-ep1assets.js"></script>
 </body>
 </html>
