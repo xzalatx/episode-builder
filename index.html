@@ -4849,6 +4849,22 @@ E.render();
   E.save(); E.render();
 })();
 </script>
+<script>
+/* تصحيح تشكيل s17: واحِد… ولّا اتنين بدل ألف/با. بيتطبق مرة واحدة على الحالة المحفوظة، وما بيمسّش تعديل المستخدم. */
+(function () {
+  'use strict';
+  var E = window.__EPB; if (!E) return;
+  var S = E.state(); if (!S || !S.bible || S.bible.pron19) return;
+  var OLD = 'إنتوا اللي هتِقرّروا. اختاروا أَلِف… ولّا بَا. والأَغلَبيّة هتِحدِّد الحَلقة الجاية.';
+  var NEW = 'إنتوا اللي هتِقرّروا. اختاروا واحِد… ولّا اتنين. والأَغلَبيّة هتِحدِّد الحَلقة الجاية.';
+  (S.shots || []).forEach(function (x) {
+    if (x.id !== 's17') return;
+    if (!(x.lineTashkeel && x.lineTashkeel.trim()) || x.lineTashkeel.trim() === OLD) x.lineTashkeel = NEW;
+  });
+  S.bible.pron19 = 1;
+  E.save(); E.render();
+})();
+</script>
 <script src="1-ep1assets.js"></script>
 </body>
 </html>
